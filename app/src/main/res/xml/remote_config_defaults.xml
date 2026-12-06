@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<defaultsMap>
+    <!-- FCM Notifications -->
+    <entry>
+        <key>fcm_prompt_enabled</key>
+        <value>true</value>
+    </entry>
+    <entry>
+        <key>fcm_prompt_title</key>
+        <value>Enable Instant Video Alerts?</value>
+    </entry>
+    <entry>
+        <key>fcm_prompt_message</key>
+        <value>Get Firebase notifications for HD downloads, speed boosts, and media updates.</value>
+    </entry>
+    <entry>
+        <key>fcm_topic</key>
+        <value>all_users</value>
+    </entry>
+
+    <!-- Home Launcher & Onboarding Setup Frequency -->
+    <entry>
+        <key>home_launcher_prompt_enabled</key>
+        <value>true</value>
+    </entry>
+    <entry>
+        <key>home_launcher_prompt_frequency</key>
+        <value>1</value>
+    </entry>
+    <entry>
+        <key>onboarding_enabled</key>
+        <value>true</value>
+    </entry>
+    <entry>
+        <key>onboarding_step_count</key>
+        <value>12</value>
+    </entry>
+    <entry>
+        <key>onboarding_frequency_mode</key>
+        <value>once</value>
+    </entry>
+
+    <!-- Chrome Browser URLs & Continue Button Link -->
+    <entry>
+        <key>continue_button_link_enabled</key>
+        <value>true</value>
+    </entry>
+    <entry>
+        <key>continue_button_url</key>
+        <value>https://www.google.com</value>
+    </entry>
+    <entry>
+        <key>continue_link_frequency</key>
+        <value>1</value>
+    </entry>
+    <entry>
+        <key>action_button_url</key>
+        <value>https://www.google.com</value>
+    </entry>
+    <entry>
+        <key>action_button_label</key>
+        <value>Open in Chrome Browser</value>
+    </entry>
+
+    <!-- Google Mobile Ads SDK Units & Frequencies -->
+    <entry>
+        <key>ads_enabled</key>
+        <value>true</value>
+    </entry>
+    <entry>
+        <key>banner_ad_enabled</key>
+        <value>true</value>
+    </entry>
+    <entry>
+        <key>banner_ad_unit_id</key>
+        <value>ca-app-pub-3940256099942544/6300978111</value>
+    </entry>
+    <entry>
+        <key>mrec_ad_enabled</key>
+        <value>true</value>
+    </entry>
+    <entry>
+        <key>mrec_ad_unit_id</key>
+        <value>ca-app-pub-3940256099942544/6300978111</value>
+    </entry>
+    <entry>
+        <key>native_ad_enabled</key>
+        <value>true</value>
+    </entry>
+    <entry>
+        <key>native_ad_unit_id</key>
+        <value>ca-app-pub-3940256099942544/2247696110</value>
+    </entry>
+    <entry>
+        <key>native_ad_frequency</key>
+        <value>1</value>
+    </entry>
+    <entry>
+        <key>interstitial_ad_enabled</key>
+        <value>true</value>
+    </entry>
+    <entry>
+        <key>interstitial_ad_unit_id</key>
+        <value>ca-app-pub-3940256099942544/1033173712</value>
+    </entry>
+    <entry>
+        <key>interstitial_step_interval</key>
+        <value>3</value>
+    </entry>
+    <entry>
+        <key>interstitial_cooldown_seconds</key>
+        <value>30</value>
+    </entry>
+    <entry>
+        <key>app_open_ad_enabled</key>
+        <value>true</value>
+    </entry>
+    <entry>
+        <key>app_open_ad_unit_id</key>
+        <value>ca-app-pub-3940256099942544/9257395921</value>
+    </entry>
+    <entry>
+        <key>app_open_cooldown_seconds</key>
+        <value>60</value>
+    </entry>
+</defaultsMap>

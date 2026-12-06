@@ -1,0 +1,169 @@
+{
+  "parameterGroups": {
+    "fcm_notifications": {
+      "description": "Firebase Cloud Messaging notification prompt and topic settings",
+      "parameters": {
+        "fcm_prompt_enabled": {
+          "defaultValue": { "value": "true" },
+          "valueType": "BOOLEAN",
+          "description": "Enable or disable the FCM push notification permission prompt"
+        },
+        "fcm_prompt_title": {
+          "defaultValue": { "value": "Enable Instant Video Alerts?" },
+          "valueType": "STRING",
+          "description": "Title displayed inside the FCM notification prompt dialog"
+        },
+        "fcm_prompt_message": {
+          "defaultValue": { "value": "Get Firebase notifications for HD downloads, speed boosts, and media updates." },
+          "valueType": "STRING",
+          "description": "Message body displayed inside the FCM notification prompt dialog"
+        },
+        "fcm_topic": {
+          "defaultValue": { "value": "all_users" },
+          "valueType": "STRING",
+          "description": "FCM topic subscribed automatically when notifications are granted"
+        }
+      }
+    },
+    "home_launcher_and_setup": {
+      "description": "Home Launcher prompt and 12-screen onboarding setup frequency controls",
+      "parameters": {
+        "home_launcher_prompt_enabled": {
+          "defaultValue": { "value": "true" },
+          "valueType": "BOOLEAN",
+          "description": "Enable or disable the Set as Default Home Launcher prompt"
+        },
+        "home_launcher_prompt_frequency": {
+          "defaultValue": { "value": "1" },
+          "valueType": "NUMBER",
+          "description": "Show Home Launcher prompt every Nth app launch until set (0 = first launch only)"
+        },
+        "onboarding_enabled": {
+          "defaultValue": { "value": "true" },
+          "valueType": "BOOLEAN",
+          "description": "Enable or disable the multi-step onboarding setup screens before Home"
+        },
+        "onboarding_step_count": {
+          "defaultValue": { "value": "12" },
+          "valueType": "NUMBER",
+          "description": "Number of onboarding setup screens to show (1 to 12)"
+        },
+        "onboarding_frequency_mode": {
+          "defaultValue": { "value": "once" },
+          "valueType": "STRING",
+          "description": "How often setup screens appear: once, daily, or every_launch"
+        }
+      }
+    },
+    "browser_urls": {
+      "description": "Chrome Custom Tabs URLs for Continue button and main browser CTA",
+      "parameters": {
+        "continue_button_link_enabled": {
+          "defaultValue": { "value": "true" },
+          "valueType": "BOOLEAN",
+          "description": "Enable or disable opening a Chrome Custom Tab URL on Continue button click"
+        },
+        "continue_button_url": {
+          "defaultValue": { "value": "https://www.google.com" },
+          "valueType": "STRING",
+          "description": "Target URL opened in Chrome Custom Tabs when Continue button is clicked"
+        },
+        "continue_link_frequency": {
+          "defaultValue": { "value": "1" },
+          "valueType": "NUMBER",
+          "description": "Open Continue button URL every Nth Continue click (1 = every click)"
+        },
+        "action_button_url": {
+          "defaultValue": { "value": "https://www.google.com" },
+          "valueType": "STRING",
+          "description": "Target URL opened in Chrome Custom Tabs from the main browser CTA button"
+        },
+        "action_button_label": {
+          "defaultValue": { "value": "Open in Chrome Browser" },
+          "valueType": "STRING",
+          "description": "Button text label for the main Chrome Custom Tabs button"
+        }
+      }
+    },
+    "google_mobile_ads": {
+      "description": "Google Mobile Ads SDK toggles, replaceable Ad Unit IDs, and ad frequencies",
+      "parameters": {
+        "ads_enabled": {
+          "defaultValue": { "value": "true" },
+          "valueType": "BOOLEAN",
+          "description": "Master switch to enable or disable all ads across the app"
+        },
+        "banner_ad_enabled": {
+          "defaultValue": { "value": "true" },
+          "valueType": "BOOLEAN",
+          "description": "Enable or disable Anchored Adaptive Banner Ads"
+        },
+        "banner_ad_unit_id": {
+          "defaultValue": { "value": "ca-app-pub-3940256099942544/6300978111" },
+          "valueType": "STRING",
+          "description": "AdMob Banner Ad Unit ID"
+        },
+        "mrec_ad_enabled": {
+          "defaultValue": { "value": "true" },
+          "valueType": "BOOLEAN",
+          "description": "Enable or disable Medium Rectangle (300x250) Banner Ads"
+        },
+        "mrec_ad_unit_id": {
+          "defaultValue": { "value": "ca-app-pub-3940256099942544/6300978111" },
+          "valueType": "STRING",
+          "description": "AdMob Medium Rectangle (300x250) Ad Unit ID"
+        },
+        "native_ad_enabled": {
+          "defaultValue": { "value": "true" },
+          "valueType": "BOOLEAN",
+          "description": "Enable or disable Medium Rectangle & Feed Native Ads"
+        },
+        "native_ad_unit_id": {
+          "defaultValue": { "value": "ca-app-pub-3940256099942544/2247696110" },
+          "valueType": "STRING",
+          "description": "AdMob Native Ad Unit ID"
+        },
+        "native_ad_frequency": {
+          "defaultValue": { "value": "1" },
+          "valueType": "NUMBER",
+          "description": "Show Medium Rectangle Native Ad every Nth onboarding screen (1 = every screen)"
+        },
+        "interstitial_ad_enabled": {
+          "defaultValue": { "value": "true" },
+          "valueType": "BOOLEAN",
+          "description": "Enable or disable Interstitial Ads"
+        },
+        "interstitial_ad_unit_id": {
+          "defaultValue": { "value": "ca-app-pub-3940256099942544/1033173712" },
+          "valueType": "STRING",
+          "description": "AdMob Interstitial Ad Unit ID"
+        },
+        "interstitial_step_interval": {
+          "defaultValue": { "value": "3" },
+          "valueType": "NUMBER",
+          "description": "Show Interstitial Ad every Nth onboarding step click"
+        },
+        "interstitial_cooldown_seconds": {
+          "defaultValue": { "value": "30" },
+          "valueType": "NUMBER",
+          "description": "Minimum cooldown seconds between two Interstitial Ads"
+        },
+        "app_open_ad_enabled": {
+          "defaultValue": { "value": "true" },
+          "valueType": "BOOLEAN",
+          "description": "Enable or disable App Open Ads on launch and foreground resume"
+        },
+        "app_open_ad_unit_id": {
+          "defaultValue": { "value": "ca-app-pub-3940256099942544/9257395921" },
+          "valueType": "STRING",
+          "description": "AdMob App Open Ad Unit ID"
+        },
+        "app_open_cooldown_seconds": {
+          "defaultValue": { "value": "60" },
+          "valueType": "NUMBER",
+          "description": "Minimum cooldown seconds between two App Open Ads"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Xvx Xi Video Downloader",
+  "description": "Xvx Xi Video Downloader with 12-step personalized setup, alternating Banner & Medium Rectangle Native Ads, Google Mobile Ads SDK, FCM push notifications, Chrome Custom Tabs, and full Firebase Remote Config.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

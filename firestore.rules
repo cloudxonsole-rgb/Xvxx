@@ -1,0 +1,204 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global Safety Net: Default-deny all unmatched paths
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Global Primitives ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid)) ||
+        ('email' in request.auth.token &&
+         request.auth.token.email == 'cloud.xonsole@gmail.com' &&
+         request.auth.token.email_verified == true)
+      );
+    }
+
+    // --- Entity Validation Helpers ---
+
+    function isValidUserProfile(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.language is string && data.language.size() >= 1 && data.language.size() <= 40 &&
+             data.videoCategories is list && data.videoCategories.size() >= 1 && data.videoCategories.size() <= 10 &&
+             (data.videoCategories.size() == 0 || (data.videoCategories[0] is string && data.videoCategories[0].size() <= 60)) &&
+             data.contentSource is string && data.contentSource.size() >= 1 && data.contentSource.size() <= 60 &&
+             data.ageGroup is string && data.ageGroup.size() >= 1 && data.ageGroup.size() <= 30 &&
+             data.gender is string && data.gender.size() >= 1 && data.gender.size() <= 40 &&
+             data.country is string && data.country.size() >= 1 && data.country.size() <= 60 &&
+             data.videoQuality is string && data.videoQuality.size() >= 1 && data.videoQuality.size() <= 40 &&
+             data.networkPreference is string && data.networkPreference.size() >= 1 && data.networkPreference.size() <= 60 &&
+             data.subtitleLanguage is string && data.subtitleLanguage.size() >= 1 && data.subtitleLanguage.size() <= 60 &&
+             data.storageMode is string && data.storageMode.size() >= 1 && data.storageMode.size() <= 60 &&
+             data.speedMode is string && data.speedMode.size() >= 1 && data.speedMode.size() <= 60 &&
+             data.onboardingCompleted is bool &&
+             data.launcherPromptDismissed is bool &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidDownloadItem(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 160 &&
+             data.sourceUrl is string && data.sourceUrl.size() >= 1 && data.sourceUrl.size() <= 1000 &&
+             data.sourceUrl.matches('^https?://.+') &&
+             data.quality is string && data.quality.size() >= 1 && data.quality.size() <= 30 &&
+             data.format is string && data.format.size() >= 1 && data.format.size() <= 20 &&
+             data.category is string && data.category.size() >= 1 && data.category.size() <= 60 &&
+             data.status is string && data.status in ['QUEUED', 'DOWNLOADING', 'COMPLETED', 'FAILED'] &&
+             data.fileSizeMb is int && data.fileSizeMb >= 0 && data.fileSizeMb <= 50000 &&
+             (!('systemDownloadId' in data) || (data.systemDownloadId is int && data.systemDownloadId >= 0)) &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidRemoteConfig(data) {
+      return data.homeLauncherPromptEnabled is bool &&
+             data.adsEnabled is bool &&
+             data.bannerAdUnitId is string && data.bannerAdUnitId.size() >= 1 && data.bannerAdUnitId.size() <= 120 &&
+             data.nativeAdUnitId is string && data.nativeAdUnitId.size() >= 1 && data.nativeAdUnitId.size() <= 120 &&
+             data.actionButtonUrl is string && data.actionButtonUrl.size() >= 8 && data.actionButtonUrl.size() <= 500 &&
+             data.actionButtonUrl.matches('^https?://.+') &&
+             data.actionButtonLabel is string && data.actionButtonLabel.size() >= 1 && data.actionButtonLabel.size() <= 60 &&
+             data.updatedBy is string && data.updatedBy == request.auth.uid && data.updatedBy.size() <= 128 &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    // --- Collection 1: Per-user Profile & 12-Step Onboarding Preferences ---
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if false;
+
+      allow create: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       incoming().userId == request.auth.uid &&
+                       incoming().keys().hasAll([
+                         'userId', 'language', 'videoCategories', 'contentSource',
+                         'ageGroup', 'gender', 'country', 'videoQuality',
+                         'networkPreference', 'subtitleLanguage', 'storageMode',
+                         'speedMode', 'onboardingCompleted', 'launcherPromptDismissed',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'language', 'videoCategories', 'contentSource',
+                         'ageGroup', 'gender', 'country', 'videoQuality',
+                         'networkPreference', 'subtitleLanguage', 'storageMode',
+                         'speedMode', 'onboardingCompleted', 'launcherPromptDismissed',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidUserProfile(incoming());
+
+      allow update: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       isValidUserProfile(incoming()) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt && (
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'language', 'videoCategories', 'contentSource',
+                           'ageGroup', 'gender', 'country', 'videoQuality',
+                           'networkPreference', 'subtitleLanguage', 'storageMode',
+                           'speedMode', 'onboardingCompleted', 'launcherPromptDismissed',
+                           'updatedAt'
+                         ])
+                       );
+
+      allow delete: if isOwner(userId) && isValidId(userId);
+
+      // --- Collection 2: Per-user Video Downloads Vault ---
+      match /downloads/{downloadId} {
+        allow get: if isOwner(userId) && isValidId(downloadId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(downloadId) &&
+                         incoming().userId == request.auth.uid &&
+                         incoming().keys().hasAll([
+                           'userId', 'title', 'sourceUrl', 'quality', 'format',
+                           'category', 'status', 'fileSizeMb', 'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'userId', 'title', 'sourceUrl', 'quality', 'format',
+                           'category', 'status', 'fileSizeMb', 'systemDownloadId',
+                           'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidDownloadItem(incoming());
+
+        allow update: if isOwner(userId) &&
+                         isValidId(downloadId) &&
+                         isValidDownloadItem(incoming()) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         existing().status != 'COMPLETED' && (
+                           incoming().diff(existing()).affectedKeys().hasOnly([
+                             'title', 'status', 'fileSizeMb', 'systemDownloadId', 'updatedAt'
+                           ])
+                         );
+
+        allow delete: if isOwner(userId) && isValidId(downloadId);
+      }
+    }
+
+    // --- Collection 3: Remote App Configuration (Single Operational Config Doc) ---
+    match /app_config/{configId} {
+      allow get: if isSignedIn() && configId == 'remote_settings';
+      allow list: if false;
+
+      allow create: if isSignedIn() &&
+                       configId == 'remote_settings' &&
+                       isValidRemoteConfig(incoming()) &&
+                       incoming().keys().hasAll([
+                         'homeLauncherPromptEnabled', 'adsEnabled', 'bannerAdUnitId',
+                         'nativeAdUnitId', 'actionButtonUrl', 'actionButtonLabel',
+                         'updatedBy', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'homeLauncherPromptEnabled', 'adsEnabled', 'bannerAdUnitId',
+                         'nativeAdUnitId', 'actionButtonUrl', 'actionButtonLabel',
+                         'updatedBy', 'createdAt', 'updatedAt'
+                       ]) &&
+                       isAdmin();
+
+      allow update: if isSignedIn() &&
+                       configId == 'remote_settings' &&
+                       isValidRemoteConfig(incoming()) &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly([
+                         'homeLauncherPromptEnabled', 'adsEnabled', 'bannerAdUnitId',
+                         'nativeAdUnitId', 'actionButtonUrl', 'actionButtonLabel',
+                         'updatedBy', 'updatedAt'
+                       ]) &&
+                       isAdmin();
+
+      allow delete: if false;
+    }
+
+    // --- Collection 4: Admin Registry (Read-only self check, server-managed) ---
+    match /admins/{adminUid} {
+      allow get: if isSignedIn() && request.auth.uid == adminUid && isValidId(adminUid);
+      allow list, create, update, delete: if false;
+    }
+  }
+}

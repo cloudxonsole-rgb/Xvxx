@@ -1,0 +1,247 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Stores a user's 12-step onboarding preferences and launcher prompt state.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the profile owner."
+        },
+        "language": {
+          "type": "string",
+          "description": "Selected display language from Step 1."
+        },
+        "videoCategories": {
+          "type": "array",
+          "description": "Selected video categories from Step 2 (1 to 10 items)."
+        },
+        "contentSource": {
+          "type": "string",
+          "description": "Preferred video source style from Step 3."
+        },
+        "ageGroup": {
+          "type": "string",
+          "description": "Selected age group from Step 4."
+        },
+        "gender": {
+          "type": "string",
+          "description": "Selected gender preference from Step 5."
+        },
+        "country": {
+          "type": "string",
+          "description": "Selected country or region from Step 6."
+        },
+        "videoQuality": {
+          "type": "string",
+          "description": "Preferred default video quality from Step 7."
+        },
+        "networkPreference": {
+          "type": "string",
+          "description": "Preferred download network policy from Step 8."
+        },
+        "subtitleLanguage": {
+          "type": "string",
+          "description": "Preferred subtitle and audio track setting from Step 9."
+        },
+        "storageMode": {
+          "type": "string",
+          "description": "Preferred storage organization mode from Step 10."
+        },
+        "speedMode": {
+          "type": "string",
+          "description": "Preferred download concurrency mode from Step 11."
+        },
+        "onboardingCompleted": {
+          "type": "boolean",
+          "description": "Whether the user has completed the 12-step onboarding flow."
+        },
+        "launcherPromptDismissed": {
+          "type": "boolean",
+          "description": "Whether the user has already handled the first-open home launcher prompt."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp updated via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "language",
+        "videoCategories",
+        "contentSource",
+        "ageGroup",
+        "gender",
+        "country",
+        "videoQuality",
+        "networkPreference",
+        "subtitleLanguage",
+        "storageMode",
+        "speedMode",
+        "onboardingCompleted",
+        "launcherPromptDismissed",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "VideoDownloadItem": {
+      "title": "VideoDownloadItem",
+      "description": "A user-initiated video download entry stored in the user's vault.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner."
+        },
+        "title": {
+          "type": "string",
+          "description": "Display title of the downloaded video."
+        },
+        "sourceUrl": {
+          "type": "string",
+          "description": "HTTP/HTTPS source URL submitted by the user."
+        },
+        "quality": {
+          "type": "string",
+          "description": "Selected video quality label (e.g., 1080p, 720p, MP3)."
+        },
+        "format": {
+          "type": "string",
+          "description": "Container format (e.g., MP4, MP3, MKV)."
+        },
+        "category": {
+          "type": "string",
+          "description": "Category tag for organizing saved media."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["QUEUED", "DOWNLOADING", "COMPLETED", "FAILED"],
+          "description": "Current download lifecycle state."
+        },
+        "fileSizeMb": {
+          "type": "integer",
+          "description": "Estimated or actual size in megabytes."
+        },
+        "systemDownloadId": {
+          "type": "integer",
+          "description": "Optional Android DownloadManager enqueue ID."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp updated via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "sourceUrl",
+        "quality",
+        "format",
+        "category",
+        "status",
+        "fileSizeMb",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "RemoteAppConfig": {
+      "title": "RemoteAppConfig",
+      "description": "Admin-managed remote configuration for home launcher toggle, ad unit IDs, and Chrome Custom Tabs URL.",
+      "type": "object",
+      "properties": {
+        "homeLauncherPromptEnabled": {
+          "type": "boolean",
+          "description": "Remotely enables or disables the first-launch home launcher prompt."
+        },
+        "adsEnabled": {
+          "type": "boolean",
+          "description": "Remotely enables or disables alternating banner and native ad slots."
+        },
+        "bannerAdUnitId": {
+          "type": "string",
+          "description": "Remotely configurable banner ad unit ID."
+        },
+        "nativeAdUnitId": {
+          "type": "string",
+          "description": "Remotely configurable native ad unit ID."
+        },
+        "actionButtonUrl": {
+          "type": "string",
+          "description": "Remotely configurable HTTP/HTTPS URL opened in Chrome Custom Tabs."
+        },
+        "actionButtonLabel": {
+          "type": "string",
+          "description": "Remotely configurable button caption for the Chrome Custom Tabs CTA."
+        },
+        "updatedBy": {
+          "type": "string",
+          "description": "UID of the admin who last updated the remote config."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp updated via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "homeLauncherPromptEnabled",
+        "adsEnabled",
+        "bannerAdUnitId",
+        "nativeAdUnitId",
+        "actionButtonUrl",
+        "actionButtonLabel",
+        "updatedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Server-managed administrator membership record.",
+      "type": "object",
+      "properties": {
+        "role": {
+          "type": "string",
+          "description": "Admin role label."
+        }
+      },
+      "required": ["role"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Per-user 12-step onboarding profile and launcher prompt state."
+    },
+    "/users/{userId}/downloads/{downloadId}": {
+      "schema": { "$ref": "#/entities/VideoDownloadItem" },
+      "description": "Per-user saved video download items."
+    },
+    "/app_config/{configId}": {
+      "schema": { "$ref": "#/entities/RemoteAppConfig" },
+      "description": "Remote configuration document (remote_settings) readable by signed-in users and writable only by verified admins."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Server-managed admin registry."
+    }
+  }
+}

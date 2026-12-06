@@ -1,0 +1,25 @@
+<resources>
+    <string name="app_name">Xvx Xi Video Downloader</string>
+    <string name="tagline">Fast HD Video Downloader &amp; Media Hub</string>
+    <string name="next_step">Continue</string>
+    <string name="back_step">Back</string>
+    <string name="finish_setup">Continue to Downloader</string>
+    <string name="ad_badge">Ad</string>
+    <string name="sponsored_label">Sponsored</string>
+    <string name="launcher_prompt_title">Set Xvx Xi Video Downloader as Home?</string>
+    <string name="launcher_prompt_body">Get instant one-tap access to your video downloader, quick web browser, and saved vault directly from your Home screen.</string>
+    <string name="launcher_prompt_confirm">Set as Home Launcher</string>
+    <string name="launcher_prompt_dismiss">Not Now</string>
+    <string name="fcm_prompt_confirm">Allow Notifications</string>
+    <string name="fcm_prompt_dismiss">Maybe Later</string>
+    <string name="paste_url_hint">Paste video link (https://...mp4)</string>
+    <string name="download_now">Download Video</string>
+    <string name="open_chrome_tab">Open in Chrome Browser</string>
+    <string name="nav_home">Downloader</string>
+    <string name="nav_vault">Vault</string>
+    <string name="nav_settings">Remote Config</string>
+    <string name="empty_vault_title">Your Video Vault is Empty</string>
+    <string name="empty_vault_subtitle">Paste any direct video link on the Downloader tab or explore via Chrome Custom Tabs to start building your collection.</string>
+    <string name="refresh_remote_config">Sync Firebase Remote Config</string>
+    <string name="rerun_onboarding">Re-run Setup Flow</string>
+</resources>
